@@ -1,0 +1,63 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --primary: #1a1a2e;
+    --accent: #e63946;
+    --blue: #457b9d;
+    --light-bg: #f8f9fa;
+    --text: #2d2d2d;
+    --text-muted: #6c757d;
+    --border: #dee2e6;
+    --white: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --radius: 10px;
+}
+
+body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--light-bg); }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+a { text-decoration: none; color: inherit; }
+
+button { cursor: pointer; border: none; outline: none; }
+
+.hidden { display: none !important; }
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-primary:hover { background: #c1121f; transform: translateY(-1px); }
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 10px 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.btn-secondary:hover { background: var(--light-bg); }
+
+.error-msg { color: #e63946; background: #ffeef0; padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; }
+
+/* Toast */
+.toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    padding: 14px 22px; border-radius: 8px; font-size: 0.9rem; font-weight: 500;
+    background: #2d2d2d; color: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease;
+}
+.toast.success { background: #2d6a4f; }
+.toast.error { background: #9d0208; }
+@keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }

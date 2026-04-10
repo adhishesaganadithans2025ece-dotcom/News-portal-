@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — NewsPortal</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="admin-body">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-newspaper"></i>
+        <span>NewsPortal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-section="dashboard">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-section="articles">
+            <i class="fas fa-file-alt"></i> Articles
+        </a>
+        <a href="#" class="nav-item" data-section="categories">
+            <i class="fas fa-tags"></i> Categories
+        </a>
+        <hr class="sidebar-divider">
+        <a href="/" target="_blank" class="nav-item">
+            <i class="fas fa-external-link-alt"></i> View Site
+        </a>
+        <a href="#" class="nav-item" onclick="doLogout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </nav>
+</aside>
+
+<!-- MAIN AREA -->
+<div class="admin-main">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2 id="page-title">Dashboard</h2>
+        <div class="top-bar-right">
+            <span id="admin-username"><i class="fas fa-user-circle"></i> Admin</span>
+        </div>
+    </header>
+
+    <!-- ──── DASHBOARD SECTION ──── -->
+    <section id="section-dashboard" class="content-section active">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="fas fa-file-alt"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-total">0</h3>
+                    <p>Total Articles</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-published">0</h3>
+                    <p>Published</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="fas fa-edit"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-drafts">0</h3>
+                    <p>Drafts</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fas fa-tags"></i></div>
+                <div class="stat-info">
+                    <h3 id="stat-categories">0</h3>
+                    <p>Categories</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Articles by Category</h3>
+                <canvas id="catChart" height="260"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Top Viewed Articles</h3>
+                <div id="top-viewed-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ──── ARTICLES SECTION ──── -->
+    <section id="section-articles" class="content-section">
+        <div class="section-header">
+            <h3>Manage Articles</h3>
+            <button class="btn-primary" onclick="openArticleModal()">
+                <i class="fas fa-plus"></i> Add Article
+            </button>
+        </div>
+
+        <!-- Filter row -->
+        <div class="filter-row">
+            <input type="text" id="admin-search" placeholder="Search articles..." oninput="loadAdminArticles()">
+            <select id="admin-cat-filter" onchange="loadAdminArticles()">
+                <option value="">All Categories</option>
+            </select>
+            <select id="admin-status-filter" onchange="loadAdminArticles()">
+                <option value="">All Status</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Author</th>
+                        <th>Status</th>
+                        <th>Views</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="articles-table-body"></tbody>
+            </table>
+        </div>
+        <div class="pagination" id="admin-pagination"></div>
+    </section>
+
+    <!-- ──── CATEGORIES SECTION ──── -->
+    <section id="section-categories" class="content-section">
+        <div class="section-header">
+            <h3>Manage Categories</h3>
+            <button class="btn-primary" onclick="openCatModal()">
+                <i class="fas fa-plus"></i> Add Category
+            </button>
+        </div>
+        <div class="cat-cards-grid" id="cat-cards-grid"></div>
+    </section>
+</div>
+
+<!-- ──── ARTICLE MODAL ──── -->
+<div class="modal-overlay" id="article-modal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-title">Add Article</h3>
+            <button class="modal-close" onclick="closeModal('article-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-article-id">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="art-title" placeholder="Enter article title">
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="art-category">
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Summary</label>
+                <input type="text" id="art-summary" placeholder="Brief description (optional)">
+            </div>
+            <div class="form-group">
+                <label>Content *</label>
+                <textarea id="art-content" rows="10" placeholder="Write your article content here..."></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="art-author" placeholder="Author name" value="Admin">
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="art-image" placeholder="https://image-url.com/photo.jpg">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="art-tags" placeholder="politics, economy, global">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="art-status">
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('article-modal')">Cancel</button>
+            <button class="btn-primary" onclick="saveArticle()">Save Article</button>
+        </div>
+    </div>
+</div>
+
+<!-- ──── CATEGORY MODAL ──── -->
+<div class="modal-overlay" id="cat-modal">
+    <div class="modal" style="max-width:420px">
+        <div class="modal-header">
+            <h3>Add Category</h3>
+            <button class="modal-close" onclick="closeModal('cat-modal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Category Name *</label>
+                <input type="text" id="cat-name" placeholder="e.g. Science">
+            </div>
+            <div class="form-group">
+                <label>Color</label>
+                <input type="color" id="cat-color" value="#3498db">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('cat-modal')">Cancel</button>
+            <button class="btn-primary" onclick="saveCategory()">Save Category</button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

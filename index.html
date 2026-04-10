@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Portal</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo">
+            <i class="fas fa-newspaper"></i>
+            <span>NewsPortal</span>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="active">Home</a>
+            <span id="nav-categories"></span>
+        </nav>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search news...">
+                <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <a href="/admin" class="admin-link"><i class="fas fa-lock"></i> Admin</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="featured-hero">
+    <div class="hero-content">
+        <span class="hero-badge">Breaking News</span>
+        <h1 id="hero-title">Loading latest news...</h1>
+        <p id="hero-summary"></p>
+        <a id="hero-link" href="#" class="btn-primary">Read Full Story</a>
+    </div>
+</section>
+
+<!-- CATEGORY FILTER BAR -->
+<div class="category-bar">
+    <div class="container">
+        <button class="cat-btn active" data-cat="">All News</button>
+        <!-- Categories loaded dynamically -->
+        <span id="category-buttons"></span>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="container main-content">
+    <div class="articles-grid" id="articles-grid">
+        <!-- Articles loaded dynamically -->
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination" id="pagination"></div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3><i class="fas fa-newspaper"></i> NewsPortal</h3>
+                <p>Your trusted source for reliable and timely news across all categories.</p>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul id="footer-categories"></ul>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/admin">Admin Panel</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 NewsPortal. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/js/user.js"></script>
+</body>
+</html>
